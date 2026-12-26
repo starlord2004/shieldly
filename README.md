@@ -4,6 +4,8 @@
 
 [Open Shieldly](https://starlord2004.github.io/shieldly/) · [Try the interactive demo](https://starlord2004.github.io/shieldly/#demo) · [Choose an installation](https://starlord2004.github.io/shieldly/#install) · [Business self-assessment](https://starlord2004.github.io/shieldly/assessment.html)
 
+**Using a slow connection or presenting offline?** [Download the complete website from GitHub](https://raw.githubusercontent.com/starlord2004/shieldly/main/Shieldly-site.zip), extract it, and open `index.html`. Keep the extracted files together. The demo, setup finder, file checks, self-assessment and both installers are included.
+
 [![Shieldly homepage with an illustrated lighthouse and the website address field](./showcase.png)](https://starlord2004.github.io/shieldly/)
 
 ## Try it in one minute
@@ -18,7 +20,7 @@
 | What you have | How to start | When it runs |
 | --- | --- | --- |
 | A website address | Paste it into **Find my setup**. The browser checks for a familiar hosting name and explains when the platform is unclear. | Setup guidance only |
-| A folder of published files | Use **Check a folder** in the browser, or open `Shieldly.html` from the [2.1 package](https://starlord2004.github.io/shieldly/shieldly-2.1.zip). | Once per selection. Supported browsers can also watch while the tab stays active. |
+| A folder of published files | Click **Check a folder** under the website address box, or open `Shieldly.html` from the [2.1 package](https://starlord2004.github.io/shieldly/shieldly-2.1.zip). | Once per selection. Supported browsers can also watch while the tab stays active. |
 | A WordPress site with plugin uploads | [Download the WordPress plugin](https://starlord2004.github.io/shieldly/shieldly-wordpress.zip). In **Plugins → Add Plugin → Upload Plugin**, choose the ZIP, install and activate. | WordPress schedules checks every 15 minutes. Quiet sites may run them later. |
 | A Linux server with Docker | Extract the [2.1 package](https://starlord2004.github.io/shieldly/shieldly-2.1.zip) outside the public directory and follow `SERVER.txt`. | Every minute by default, while the host and service are running |
 
@@ -45,6 +47,8 @@ Open the private link printed in the terminal. Review the three sample files and
 Only use Shieldly on files you are authorized to manage. Changes can happen between checks. A clear report cannot certify site security, detect every compromise or tell you when the host itself is down. The 16-question self-assessment uses your own answers.
 
 ## Release 2.1
+
+Each page now includes its own scripts, styles, fonts and artwork. The homepage offers direct installer links even when scripts are disabled. Play the timeline in **While you were away** to see a simulated overnight incident. The lighthouse responds to the pointer and respects reduced motion.
 
 The demo now supports browser Back, Forward and reload. Printing keeps your selected filter and expanded rows. The assessment uses singular and plural counts and resumes at the next unanswered question. A custom SVG serpent identifies the website and packaged dashboards.
 
