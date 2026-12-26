@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" role="img" aria-labelledby="name">
+  <title id="name">Shieldly serpent</title>
+  <defs>
+    <linearGradient id="scales" x1="39" y1="5" x2="56" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b2f8cf"/>
+      <stop offset=".52" stop-color="#54e6b4"/>
+      <stop offset="1" stop-color="#21b596"/>
+    </linearGradient>
+  </defs>
+  <!-- A single winding spine, widening at the brow and tapering to the tail. -->
+  <path d="M74 24q8 4 14 2l7-5-3 7 3 6-8-4q-8 1-15-2Z" fill="#ffd381"/>
+  <path d="M4 64C14 75 27 79 43 78c13-1 21-6 20-12-1-7-14-8-27-11C17 51 7 44 8 30 9 14 25 5 47 8 54 3 60 2 67 6l15 10c3 2 3 6 0 7l-13-1 9 5c-2 5-8 7-15 6l-15-7c-11-4-21 0-21 5 0 6 13 7 27 10 19 4 29 12 28 26-1 15-17 25-37 25C25 92 10 82 4 64Z"
+    fill="url(#scales)" stroke="#092635" stroke-width="2.7" stroke-linejoin="round"/>
+  <!-- Sunlit lower coil and two saddle markings. -->
+  <path d="M13 76c13 9 34 11 48 3 10-6 12-16 3-23 14 6 12 21-1 28-14 8-37 5-50-8Z" fill="#ffda87"/>
+  <path d="m32 9 8 6-10 5-7-7Zm13 31 7 8-10 6-7-9Z" fill="#117c6a"/>
+  <path d="M52 12q8-1 15 5l-6 2q-6 0-9-7Z" fill="#092635"/>
+  <path d="m59 14 3 2-2 1Z" fill="#fff3bc"/>
+  <circle cx="76" cy="18.5" r="1.7" fill="#092635"/>
+</svg>
