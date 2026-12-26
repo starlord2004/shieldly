@@ -48,7 +48,9 @@ Only use Shieldly on files you are authorized to manage. Changes can happen betw
 
 The demo now supports browser Back, Forward and reload. Printing keeps your selected filter and expanded rows. The assessment uses singular and plural counts and resumes at the next unanswered question. A custom SVG serpent identifies the website and packaged dashboards.
 
-Developer checks passed for 24 automated tests and nine command-line scenarios. Local Docker tests covered scheduled detection without an open browser, restart persistence and recovery. A disposable WordPress installation exercised plugin activation, theme changes and an intercepted notification. The independent Chrome review covered part of the earlier build. Live email delivery, a full accessibility audit and continuous operation on a production client host remain unverified.
+Shieldly refuses to approve a folder when all supported files are empty. Restore the files and check again. An existing trusted baseline stays in place.
+
+Developer checks passed for 25 automated tests and nine command-line scenarios. Local Docker tests covered scheduled detection without an open browser, restart persistence and recovery. A disposable WordPress installation exercised plugin activation, theme changes and an intercepted notification. The independent Chrome review covered part of the earlier build. Live email delivery, a full accessibility audit and continuous operation on a production client host remain unverified.
 
 [Download checksums](https://starlord2004.github.io/shieldly/SHA256SUMS.txt) · [Third-party notices](https://starlord2004.github.io/shieldly/NOTICES.txt)
 
