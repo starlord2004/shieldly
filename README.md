@@ -1,16 +1,26 @@
-# Shieldly · Private deployment security and file monitoring
+# Shieldly · Website security reports and file monitoring
 
 [Check security](https://starlord2004.github.io/shieldly/live.html) · [Open Shieldly](https://starlord2004.github.io/shieldly/) · [Download the private monitor](https://starlord2004.github.io/shieldly/shieldly-2.3.zip) · [WordPress plugin](https://starlord2004.github.io/shieldly/shieldly-wordpress.zip) · [Interactive demo](https://starlord2004.github.io/shieldly/#demo)
 
-Verify a live HTTPS deployment and download a private security report. For ongoing monitoring, Shieldly compares a published website folder with a version you trust. It shows which files were added, removed or modified, points out broken asset paths and produces a report with suggested fixes. For continuous checks, run the monitor on the host that holds the files.
+Paste your website address to check your HTTPS certificate, expiry, TLS connection and browser protections in one report. The optional private monitor checks for changes to your published files around the clock.
 
 [![Shieldly homepage and website address field](./showcase.png)](https://starlord2004.github.io/shieldly/)
 
-## Check an authorized website using its URL
+## Get a report in your browser
 
-**No website folder is needed.** Only use a public URL you manage or have permission to monitor. The security checker runs privately on your computer or server. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) distributes the software and shows a separate browser connection receipt.
+1. Open [Shieldly](https://starlord2004.github.io/shieldly/) or the [hosted checker](https://shieldly-check.netlify.app/). Paste the public URL of a page you manage or have permission to check.
+2. Choose **Check security**. The report shows eight checks, with evidence and suggested next steps. You don’t need an account, a website folder or any software on your computer.
+3. Use **Download report** for an offline HTML copy or **Save PDF** to open the print dialog. Saving is optional. Closing the page can discard the result.
 
-1. Open [Check security](https://starlord2004.github.io/shieldly/live.html), enter the final public HTML page URL and choose **Prepare checker**. Download the private checker and extract it outside your site.
+The public app sends the HTTPS address and path to a Shieldly function on Netlify. Your browser removes query strings and fragments first. Use public URLs only, since a path can also contain private data. The function makes a single request and does not save reports or log request bodies. Hosting providers and the destination may keep routine request metadata. The service has request limits and uses [Netlify Free](https://docs.netlify.com/manage/billing/billing-for-credit-based-plans/how-credits-work/). Online checks may pause when credits run out.
+
+**If the report is incomplete**, try the final public HTML page after redirects. A failed connection leaves checks unconfirmed. The service can only check public IPv4 sites on the standard HTTPS port.
+
+## Optional private checker and history
+
+Choose this option to keep checks and report history on a machine you control. It runs separately from the hosted service.
+
+1. Open the [private checker](https://starlord2004.github.io/shieldly/live.html#private), enter the final public page URL and choose **Prepare checker**. Download and extract the ZIP outside your site.
 2. With Node.js 24 installed, run `npm start` in the configured folder. No dependency installation is required.
 3. Open the private link printed in the terminal. Confirm the URL, then select **Run security check**. Download an offline HTML report, save a PDF or export JSON. Press Ctrl+C to stop the private service.
 
@@ -32,9 +42,9 @@ npm run security -- https://shop.example/
 
 A **Review** result calls for a human decision. A missing explicit header can have other mitigations, including browser defaults or a policy in HTML. Header presence alone cannot establish effectiveness. **Unchecked** means the requested evidence was unavailable. These observations do not certify a site or test logins, application vulnerabilities or malware.
 
-The backend makes one anonymous HTTPS GET per check, with a ten-second deadline. It requires a standard HTTPS port and a publicly routable IPv4 address. It omits query strings and fragments, discards the body, and saves only the latest 30 reports per URL in private SQLite. The API accepts no target parameter. To change sites, restart with the new authorized address. Protect the private link, site-specific ZIP, reports and database. Authorization comes from the operator and is not independently verified by Shieldly.
+Both editions use a single anonymous HTTPS GET with a ten-second deadline, discard the page body and leave redirects unopened. The private edition keeps the latest 30 reports per URL in SQLite. Its dashboard checks the deployment chosen at startup. Restart the private service to change sites. Protect the private link, configured ZIP, reports and database. Shieldly relies on the operator for permission to check the site.
 
-The public browser receipt is separate. It tries a credential-free request from the browser and may issue a follow-up request that can follow redirects. Some sites restrict cross-origin results. The backend does not depend on the browser being able to read the site.
+The optional private setup screen also shows a separate, credential-free browser connection receipt. It may follow a redirect on a second request. The online report does not use this receipt.
 
 ## Check a website folder
 
@@ -72,13 +82,13 @@ node shieldly.mjs "../shop/dist" --site https://shop.example --interval 60
 
 The file checker covers readable supported files, the homepage, baseline differences, local asset references, empty files, declared integrity hashes and expiry dates from a supplied public certificate. A passing result only covers completed checks. The [business self-assessment](https://starlord2004.github.io/shieldly/assessment.html) uses your answers separately.
 
-**Privacy.** GitHub Pages distributes the app and downloads. The backend runs on your host. SQLite stores relative paths and hashes, 60 recent checks and alert state. The sample database is in `private/`. Protect it with account permissions and disk encryption where required. Keep dashboard links, reports and webhook secrets private. Restart the service to rotate its access link.
+**Monitor privacy.** The optional file monitor runs on your host. SQLite stores relative paths and hashes, 60 recent checks and alert state. The sample database is in `private/`. Protect it with account permissions and disk encryption where required. Keep dashboard links, reports and webhook secrets private. Restart the service to rotate its access link. The hosted URL checker has no access to that database.
 
 **Limits.** Monitoring is periodic. A host outage also stops its local monitor. This tool cannot certify a site as secure, scan for every vulnerability or analyze server-side code, logins, database activity or malware. WordPress monitoring excludes core, plugins, posts and uploads.
 
-## Release 2.3
+## Verification and limits
 
-Developer checks covered 50 automated tests, nine packaged command-line cases, Chrome navigation and export, offline report recovery, scheduled Docker monitoring with no browser, SQLite persistence across restarts and a disposable WordPress installation. The earlier independent review was partial. A real customer deployment, external notification delivery, a physical mobile device and a full accessibility audit remain unverified.
+The hosted release passed 56 automated tests. Developer checks included real HTTPS requests to Shieldly’s own pages, mobile browser layouts, report export and reopening the report offline. The optional 2.3 monitor has separate tests for scheduled Docker checks and SQLite history. These results cover developer testing. External client deployments, notification delivery, physical mobile devices and a full accessibility audit remain unverified.
 
 [Download the offline site](https://raw.githubusercontent.com/starlord2004/shieldly/main/Shieldly-site.zip) · [Download checksums](https://starlord2004.github.io/shieldly/SHA256SUMS.txt) · [Third-party notices](https://starlord2004.github.io/shieldly/NOTICES.txt)
 
