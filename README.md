@@ -1,19 +1,29 @@
-# Shieldly · Website file monitoring
+# Shieldly · Live page reports and website file monitoring
 
-[Open Shieldly](https://starlord2004.github.io/shieldly/) · [Download the private monitor](https://starlord2004.github.io/shieldly/shieldly-2.2.zip) · [WordPress plugin](https://starlord2004.github.io/shieldly/shieldly-wordpress.zip) · [Interactive demo](https://starlord2004.github.io/shieldly/#demo)
+[Check a live page](https://starlord2004.github.io/shieldly/live.html) · [Open Shieldly](https://starlord2004.github.io/shieldly/) · [Download the private monitor](https://starlord2004.github.io/shieldly/shieldly-2.2.zip) · [WordPress plugin](https://starlord2004.github.io/shieldly/shieldly-wordpress.zip) · [Interactive demo](https://starlord2004.github.io/shieldly/#demo)
 
-Shieldly compares a published website folder with a version you trust. It shows which files were added, removed or modified, points out broken asset paths and produces a report with suggested fixes. For continuous checks, run the monitor on the host that holds the files.
+Enter a website address for an immediate, downloadable page report. For ongoing monitoring, Shieldly compares a published website folder with a version you trust. It shows which files were added, removed or modified, points out broken asset paths and produces a report with suggested fixes. For continuous checks, run the monitor on the host that holds the files.
 
 [![Shieldly homepage and website address field](./showcase.png)](https://starlord2004.github.io/shieldly/)
 
-## Check your website
+## Only have a website address?
 
-1. Enter the website address in **Find my setup**. A recognizable hosting name can suggest an installation. A custom domain may leave the platform unknown.
+1. Paste a public page you manage into [Shieldly](https://starlord2004.github.io/shieldly/) and choose **Check live site**. No folder, installation or sign-in is needed.
+2. Read the eight results. The browser checks the address, response and HTTP status. When the site permits reading its initial HTML, Shieldly also checks the title, language, mobile viewport, main heading and image alt attributes.
+3. Choose **Download report** for an HTML file you can open offline. **Save PDF** opens the print dialog. **JSON** saves structured results.
+
+If a site limits browser access, some results will show **Unchecked**. A response alone does not establish that the page worked. You can still save the report, or add one HTML file saved from your browser. Findings from a saved copy are labelled separately.
+
+The live check uses HTTPS and removes query parameters and fragments. Requests go from your browser to the site without credentials or a referrer. A failed read may trigger one additional response check that can follow redirects. The report includes the public path you submitted. Only check public pages, and keep private links out of the form. The tool does not execute the site's scripts, request its images, crawl other pages or test for vulnerabilities.
+
+## Check a website folder
+
+1. Enter the website address and choose **Find my setup** for local guidance. A recognizable hosting name can suggest an installation. A custom domain may leave the platform unknown.
 2. Choose **Choose site folder** if you have the published files. You can also select **Download checker** and open the single HTML file on the computer holding the site. Keep the checker outside the published directory.
 3. Select the folder containing `index.html` or `index.htm`. Open **Review** for specific paths and **Unchecked** to see where evidence is missing. **Download report** saves a readable HTML report. PDF and JSON exports are also available.
 4. Verify the files independently before approving a baseline. After a change, reselect the folder or let the installed monitor check again.
 
-The address stays in your browser. The checker uses the site origin to match absolute links in your files. It drops the path, query and fragment. The address cannot grant access to private files, confirm ownership or establish that monitoring is running. If you only have a URL, the finder includes a question you can send to your host.
+**Find my setup** works locally without contacting the entered site. The folder checker uses the site origin to match absolute links in your files. It drops the path, query and fragment. The address cannot grant access to private files, confirm ownership or establish that monitoring is running. If you only have a URL, the finder includes a question you can send to your host.
 
 ## Run a private dashboard in a minute
 
@@ -46,9 +56,9 @@ The file checker covers readable supported files, the homepage, baseline differe
 
 **Limits.** Monitoring is periodic. A host outage also stops its local monitor. This tool cannot certify a site as secure, scan for every vulnerability or analyze server-side code, logins, database activity or malware. WordPress monitoring excludes core, plugins, posts and uploads.
 
-## Release 2.2
+## Live reports and the 2.2 installer
 
-Developer checks covered 32 automated tests, nine packaged command-line cases, Chrome navigation and export, offline report recovery, scheduled Docker monitoring with no browser, SQLite persistence across restarts and a disposable WordPress installation. The earlier independent review was partial. A real customer deployment, external notification delivery, a physical mobile device and a full accessibility audit remain unverified.
+Developer checks covered 37 automated tests, nine packaged command-line cases, Chrome navigation and export, offline report recovery, scheduled Docker monitoring with no browser, SQLite persistence across restarts and a disposable WordPress installation. The earlier independent review was partial. A real customer deployment, external notification delivery, a physical mobile device and a full accessibility audit remain unverified.
 
 [Download the offline site](https://raw.githubusercontent.com/starlord2004/shieldly/main/Shieldly-site.zip) · [Download checksums](https://starlord2004.github.io/shieldly/SHA256SUMS.txt) · [Third-party notices](https://starlord2004.github.io/shieldly/NOTICES.txt)
 
