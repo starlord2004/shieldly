@@ -16,6 +16,18 @@ The public app sends the HTTPS address and path to a Shieldly function on Netlif
 
 **If the report is incomplete**, try the final public HTML page after redirects. A failed connection leaves checks unconfirmed. The service can only check public IPv4 sites on the standard HTTPS port.
 
+## Monitor a public page by email
+
+1. Choose [Get email alerts](https://starlord2004.github.io/shieldly/live.html#monitor) or **Monitor this site** on a report. Enter a public page you manage, your email and consent.
+2. When email delivery is available, Shieldly sends a verification link. Check the page address and confirm within 30 minutes. Opening the email link alone does not start monitoring.
+3. Keep the welcome message. Its private link opens your latest results, **Check now**, **Send test alert** and **Stop monitoring**. Anyone with that link can manage the subscription.
+
+The scheduler runs every 15 minutes, including when your laptop is off. A first summary establishes the current findings. Changes and recoveries trigger email, while two consecutive connection failures trigger an outage alert. An unavailable check cannot clear an existing header finding. Redirects are left unopened.
+
+The signup screen shows the last scheduled check of Shieldly’s own homepage. If email setup is pending, no verification message will go out. You can still use the instant report. This free pilot targets up to eight active subscriptions. Provider quotas and interruptions can delay checks or delivery.
+
+**Subscription privacy.** Netlify stores the contact address, normalized public URL, private access information, timing and current monitoring state. Brevo processes email delivery. Confirmation links expire after 30 minutes. Stopping a monitor deletes the active subscription, invalidates its link and ends future scheduled checks. Short-lived abuse prevention records and copies of already sent emails may remain. Instant checks do not subscribe anyone.
+
 ## Optional private checker and history
 
 Choose this option to keep checks and report history on a machine you control. It runs separately from the hosted service.
@@ -88,7 +100,7 @@ The file checker covers readable supported files, the homepage, baseline differe
 
 ## Verification and limits
 
-The hosted release passed 56 automated tests. Developer checks included real HTTPS requests to Shieldly’s own pages, mobile browser layouts, report export and reopening the report offline. The optional 2.3 monitor has separate tests for scheduled Docker checks and SQLite history. These results cover developer testing. External client deployments, notification delivery, physical mobile devices and a full accessibility audit remain unverified.
+The monitoring release passed 73 automated tests. A production scheduled run recorded a check of the project homepage. Developer checks included real HTTPS requests to Shieldly’s own pages, mobile browser layouts, report export and reopening the report offline. The subscription tests use a local outbox and simulated events, so they cannot establish inbox delivery. The optional 2.3 monitor has separate tests for scheduled Docker checks and SQLite history. External client deployments, physical mobile devices and a full accessibility audit remain unverified.
 
 [Download the offline site](https://raw.githubusercontent.com/starlord2004/shieldly/main/Shieldly-site.zip) · [Download checksums](https://starlord2004.github.io/shieldly/SHA256SUMS.txt) · [Third-party notices](https://starlord2004.github.io/shieldly/NOTICES.txt)
 
